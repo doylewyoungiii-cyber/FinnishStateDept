@@ -430,3 +430,6 @@ footer{border-top:1px solid #d5e0e6}
 #scenario-detail .micro-note{font-size:10px;line-height:1.55;color:#85949c;margin:12px 0 0}
 @media(max-width:900px){.scenario-detail-grid{grid-template-columns:1fr}.scenario-side-column{order:-1}}
 @media(max-width:560px){#scenario-detail{padding:16px;border-radius:12px}.scenario-control-card{padding:15px}.scenario-detail-head{gap:10px}}
+
+/* FFO 2.0 gameplay additions */
+#game-room .metric-grid article,#ffo-score-grid article{background:#fff;border:1px solid #dce4e9;border-radius:10px;padding:15px}#ffo-score-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}#ffo-score-grid small{display:block;color:#687985;font-size:10px;letter-spacing:1px}#ffo-score-grid b{display:block;font-size:29px;color:#0c2c40;margin:6px 0}#ffo-score-grid span{font-size:11px;color:#71808a}.ffo-live-meeting{margin-top:9px}@media(max-width:700px){#ffo-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

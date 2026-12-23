@@ -1,5 +1,5 @@
-
-// Finnish Foreign Office AI chat backend configuration.
-window.SISU_CHAT_CONFIG = {
-  endpoint: "https://finnish-foreign-office-chat.doylewyoungiii.workers.dev/chat"
-};
+/* Finnish Foreign Office chat endpoint. SISU is intentionally not referenced. */
+window.FFO_CHAT_CONFIG = Object.freeze({
+  endpoint: "https://finnish-foreign-office-chat.doylewyoungiii.workers.dev/chat",
+  forbiddenHosts: ["sisu-team-chat.doylewyoungiii.workers.dev"]
+});
