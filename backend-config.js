@@ -1,6 +1,4 @@
-// Optional shared database configuration. Fill these values after creating a Supabase project.
-// Never put a service_role key here. The anon/public key is designed for browser use with Row Level Security.
-window.SISU_BACKEND_CONFIG = {
-  url: '',
-  anonKey: ''
+// Configure this after creating the Cloudflare KV binding and deploying the v1.4 Worker.
+window.FFO_BACKEND_CONFIG = {
+  stateEndpoint: "https://finnish-foreign-office-chat.doylewyoungiii.workers.dev/state"
 };

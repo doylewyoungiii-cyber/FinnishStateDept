@@ -13,7 +13,18 @@
   };
   let data;
   try { data = {...seed, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch { data = {...seed}; }
-  const persist = () => localStorage.setItem(KEY, JSON.stringify(data));
+  const API = window.FFO_BACKEND_CONFIG?.stateEndpoint || '';
+  let syncTimer = null;
+  const persist = () => { localStorage.setItem(KEY, JSON.stringify(data)); if(API){ clearTimeout(syncTimer); syncTimer=setTimeout(syncRemote,700); } };
+  async function syncRemote(){
+    try { const r=await fetch(API,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:data})}); if(!r.ok) throw new Error(`State sync ${r.status}`); const s=await r.json(); const el=document.querySelector('#ffo-sync-status'); if(el)el.textContent='Server synced'; }
+    catch(e){const el=document.querySelector('#ffo-sync-status');if(el)el.textContent='Local save · server sync pending';}
+  }
+  async function loadRemote(){
+    if(!API)return;
+    try { const r=await fetch(API); if(!r.ok)return; const remote=await r.json(); if(remote?.state && Number(remote.state.day)>=Number(data.day)){data={...data,...remote.state};localStorage.setItem(KEY,JSON.stringify(data));renderAllSystems();} const el=document.querySelector('#ffo-sync-status');if(el)el.textContent='Server synced'; }
+    catch(e){const el=document.querySelector('#ffo-sync-status');if(el)el.textContent='Local save · server unavailable';}
+  }
   const countries = [
     {id:'FIN',name:'Finland',region:'Nordic',capital:'Helsinki',form:'Parliamentary republic',profile:'A Nordic state and member of the European Union and NATO. Its foreign policy combines national defence, European cooperation, Nordic relationships and support for the rules-based international order.',interests:['National sovereignty and territorial security','Nordic and Baltic cooperation','EU influence and transatlantic relations','Resilience of critical infrastructure'],relations:'Home country · Ministry headquarters',sources:[['CIA World Factbook archive','https://www.cia.gov/the-world-factbook/'],['Statistics Finland','https://stat.fi/en/'],['Finnish Ministry for Foreign Affairs','https://um.fi/frontpage']]},
     {id:'SWE',name:'Sweden',region:'Nordic',capital:'Stockholm',form:'Constitutional monarchy · parliamentary democracy',profile:'A close Nordic neighbour with extensive economic, social and security ties to Finland. Swedish policy is shaped by Baltic security, European cooperation and transatlantic defence relationships.',interests:['Nordic and Baltic security','Defence-industrial cooperation','Critical infrastructure resilience','EU and NATO coordination'],relations:'Close bilateral partner · active consultation',sources:[['Government Offices of Sweden','https://www.government.se/'],['Statistics Sweden','https://www.scb.se/en/'],['CIA World Factbook archive','https://www.cia.gov/the-world-factbook/']]},
@@ -125,5 +136,5 @@
   window.FFO_SYSTEMS = {getState:()=>data, countries, advanceDay, addCable:c=>{data.cables.unshift({...c,id:c.id||'C-'+Date.now(),day:data.day,reviewed:false});persist();renderAllSystems();}, addAgreement:a=>{data.agreements.unshift(a);persist();renderAllSystems();}};
   // Keep country and daily simulation panels current when opened.
   document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(['countries','simulation','meetings','administration'].includes(b.dataset.view))renderAllSystems();}));
-  renderAllSystems();
+  renderAllSystems(); loadRemote();
 })();
