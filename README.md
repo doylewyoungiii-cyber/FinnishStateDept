@@ -1,21 +1,16 @@
-# Finnish Foreign Office 1.5
+# Finnish Foreign Office 1.6
 
-A cumulative dashboard release based on the existing Finnish Foreign Office project. It retains the working chat integration and six-system additions, and includes the redesigned diplomatic cable detail interface.
+This release refines the scenario workspace with modern responsive styling and connects staff chat to the simulation's structured records.
 
-## Included
-- Existing dashboard, scenarios, staff directory, cable register and chat interface.
-- Country Explorer, Daily Simulation, Meetings & Missions and Ministry Administration modules from the six-system build.
-- Shared-state integration configuration and chat context integration from the v1.4 work.
-- Redesigned cable modal: clear hierarchy, metadata grid, message and assessment sections, modern response field and responsive action buttons.
+## Dashboard deployment
+Replace `index.html`, `app.js`, and `styles.css` in the GitHub repository with these v1.6 files. Keep `systems.js`, `chat-config.js`, `backend-config.js`, `news-config.js`, and `assets/` from the current project. Preserve the existing working chat endpoint in `chat-config.js`.
 
-## Dashboard installation
-Replace `index.html`, `app.js`, and `styles.css` in the GitHub repository with the files in this package. Keep `systems.js`, `chat-config.js`, `backend-config.js`, `news-config.js`, and the `assets/` directory from the package as appropriate. Preserve the currently working chat endpoint in `chat-config.js`.
+## Chat Worker deployment
+The dashboard now sends country dossiers and connected game state in the chat request. To make diplomats actually use that information, update the separate `finnish-foreign-office-chat` Cloudflare Worker using `FFO-Chat-Worker-v1.6.zip`. Keep the existing AI binding `AI` and KV binding `STATE`. This is a Cloudflare Worker code update, not a GitHub Pages update.
 
-## Backend
-The server-side state integration requires the separate `FFO-Chat-Worker-v1.4.zip` deployment, a Cloudflare KV namespace bound as `STATE`, and a configured Cron Trigger. These are not activated by deploying the dashboard ZIP alone. See the Worker package's README.
+## Deployment order
+1. Deploy the dashboard files through GitHub Pages.
+2. Update and deploy the dedicated chat Worker.
+3. Hard-refresh the dashboard and test country, cable, agreement and meeting questions.
 
-## Data and security
-The game state is a fictional simulation. The prototype state endpoint uses permissive CORS and does not provide user authentication. Do not store real confidential information or personal data in it. Add authentication and authorization before using it as a private production service.
-
-## Release
-Finnish Foreign Office 1.5 — 23 December 2026.
+The existing SISU Worker is not modified.
