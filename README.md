@@ -33,3 +33,14 @@ This is a fictional simulation. It does not contact real governments or diplomat
 ## Publish
 
 Upload the contents of this folder to the root of the GitHub Pages repository. Ensure all listed JavaScript and CSS files are uploaded together. No build step or framework is required.
+
+## Feedback and game elements update
+
+- Every successful ministerial action now produces a visible confirmation toast and updates the action count.
+- Three daily action pips show remaining major actions.
+- Ministerial Momentum XP and achievement badges provide light game-style progression without affecting the five policy scores.
+- Dispatching a proposal creates an in-game notification.
+- When Sweden or Norway replies, an unread notification is added, the reply is shown in Reports & Correspondence, and advancing the day produces a visible alert naming the responding country and result.
+- Notifications can be marked read. Their history remains in the FO-001 local save.
+
+The update was syntax-checked and the deterministic engine tests were rerun, including delayed replies and notification creation. A full interactive browser test could not be completed in this environment; please verify the deployed GitHub Pages build on your phone.
