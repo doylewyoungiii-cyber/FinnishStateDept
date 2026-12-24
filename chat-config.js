@@ -1,2 +1,2 @@
-// Optional SIS-specific chat service is not configured in this build.
-window.FFO_CHAT_CONFIG = { endpoint: "", forbiddenHosts: ["sisu-team-chat.doylewyoungiii.workers.dev"] };
+// External staff chat is not included in this self-contained release.
+window.FFO_CHAT_CONFIG = { endpoint: "", forbiddenHosts: [] };

@@ -1,9 +1,9 @@
-/* FFO v2.5 — single authoritative cross-module persistence bridge.
+/* SIS campaign persistence bridge (local-only in this release).
    All FFO localStorage records are snapshotted to the dedicated Worker STATE KV.
    This is single-ministry/single-writer storage, not a multi-user database. */
 (()=>{
  const API=window.FFO_BACKEND_CONFIG?.stateEndpoint;
- const PREFIXES=['ffo','FFO']; const LEGACY=['ffoCampaignV1'];
+ const PREFIXES=['sis']; const LEGACY=[];
  const originalSet=Storage.prototype.setItem; let timer=null, syncing=false, ready=false, lastRemote=null;
  const status=()=>document.querySelector('#ffo-sync-status');
  function localSnapshot(){const records={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(PREFIXES.some(p=>k.startsWith(p))||LEGACY.includes(k)))records[k]=localStorage.getItem(k)}return records}

@@ -1,7 +1,7 @@
 /* FFO 2.0 gameplay layer: persistent campaign, deliverables, missives, live meeting room. */
 (()=>{
  const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const KEY='ffoGameV20'; const seed={score:{strategy:60,credibility:60,execution:60,relationships:60},deliverables:[],missives:[{id:'DM-001',day:1,from:'Embassy of Sweden',subject:'Request for Nordic security consultations',body:'The Swedish Secret Intelligence Service proposes an early director-level consultation on Baltic Sea security, regional resilience and coordination among Nordic partners.',status:'Received',thread:[]}],log:[],meetings:{}};
+ const KEY='sisGameV1'; const seed={score:{strategy:60,credibility:60,execution:60,relationships:60},deliverables:[],missives:[{id:'DM-001',day:1,from:'SIS Station, Berlin',subject:'Liaison concern: competing accounts of a Baltic incident',body:'A partner service has circulated an assessment of an incident near critical infrastructure. The evidence is incomplete, and an allied capital is pressing for a public judgement before the facts are settled.',status:'Received',thread:[]}],log:[],meetings:{}};
  let g;try{g={...seed,...JSON.parse(localStorage.getItem(KEY)||'{}')};g.score={...seed.score,...(g.score||{})}}catch{g=structuredClone(seed)}
  const save=()=>localStorage.setItem(KEY,JSON.stringify(g)); const day=()=>window.FFO_SYSTEMS?.getState?.().day||1;
  function log(t,b){g.log.unshift({day:day(),title:t,body:b});g.log=g.log.slice(0,40);save();}

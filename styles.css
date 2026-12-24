@@ -1,7 +1,7 @@
 :root{--navy:#071b2b;--navy2:#0b263a;--blue:#245b83;--ice:#eaf2f7;--paper:#f4f7f9;--ink:#142b3b;--muted:#647887;--line:#dce5eb;--gold:#b99a55;--white:#fff;--red:#b84d4d;--green:#3d806b}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.app{min-height:100vh;display:flex}.sidebar{width:252px;flex:0 0 252px;background:var(--navy);color:#e9f1f6;padding:25px 17px 18px;display:flex;flex-direction:column;min-height:100vh}.brand{display:flex;gap:12px;align-items:center;padding:2px 7px 27px}.brand strong{font-size:24px;letter-spacing:4px;display:block}.brand small{font-size:8px;letter-spacing:1.3px;color:#a7bac8}.crest{width:38px;height:42px;border:1px solid #9fb6c8;display:grid;place-items:center;position:relative;clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%)}.crest:before,.crest:after{content:"";position:absolute;background:#e8f2f8}.crest:before{height:5px;width:28px}.crest:after{width:5px;height:32px}.campaign{border:1px solid #28465a;background:#102d42;padding:12px;display:flex;align-items:center;gap:11px;border-radius:7px}.campaign b{display:block;letter-spacing:1.5px;font-size:12px}.campaign small{color:#9eb2c1;font-size:10px}.flag{width:27px;height:18px;background:white;position:relative;display:block}.flag:before{content:"";position:absolute;left:8px;top:0;width:4px;height:18px;background:#28618b}.flag i{position:absolute;left:0;top:7px;width:27px;height:4px;background:#28618b}.pulse{width:7px;height:7px;background:#65ad8d;border-radius:50%;box-shadow:0 0 0 4px #65ad8d20;margin-left:auto}.side-label{font-size:9px;letter-spacing:1.4px;color:#839cac;margin:26px 7px 10px}.sidebar nav{display:grid;gap:5px}.nav{background:transparent;border:0;color:#b8c9d4;text-align:left;padding:12px 11px;border-radius:5px;font:inherit;cursor:pointer}.nav:hover,.nav.active{background:#16384f;color:white}.nav.active{box-shadow:inset 3px 0 #b99a55}.nav em{float:right;font-style:normal;font-size:10px;color:#91a7b7}.side-bottom{margin-top:auto}.secure{border-top:1px solid #284355;padding:16px 5px;display:flex;gap:10px}.secure>span{color:#c3a55e}.secure b{font-size:9px;letter-spacing:.8px;display:block}.secure small{font-size:10px;color:#90a7b7}.build{font-size:9px;color:#7890a1;letter-spacing:1px;padding:0 5px}main{flex:1;min-width:0;padding:0 34px 22px}header{height:62px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.crumb{font-size:10px;letter-spacing:1.1px;color:#718493}.crumb b{color:#b4c1c9;padding:0 9px}.topright{display:flex;align-items:center;gap:17px;color:#718493;font-variant-numeric:tabular-nums}.user{width:31px;height:31px;background:#dce8ef;border-radius:50%;display:grid;place-items:center;color:#24445a;font-size:10px;font-weight:700}.heading{display:flex;justify-content:space-between;align-items:center;padding:25px 0 19px}.eyebrow,.sectionhead small,.panelhead small{font-size:9px;letter-spacing:1.35px;font-weight:700;color:#678096}.heading h1{margin:4px 0 2px;font-size:28px;letter-spacing:-.7px}.heading p{margin:0;color:var(--muted);font-size:12px}.heading p span{padding:0 5px}.office-state{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:white;padding:8px 13px;border-radius:5px}.office-state small{display:block;font-size:8px;letter-spacing:1px;color:#7a8b98}.office-state b{font-size:10px;letter-spacing:.8px}.masthead{height:245px;background:linear-gradient(110deg,#0b2b43,#174c70);border-radius:8px;overflow:hidden;position:relative;color:white;display:flex}.mast-copy{position:relative;z-index:2;padding:29px 34px;width:55%}.pale{color:#b8d0df}.mast-copy h2{font-family:Georgia,serif;font-weight:500;font-size:35px;line-height:1.04;margin:9px 0}.mast-copy p{color:#d0e0e9;margin:9px 0 20px;font-size:12px}.mast-meta{display:flex;gap:20px;font-size:9px;letter-spacing:1px;color:#b8cbd8}.landscape{position:absolute;right:0;top:0;width:52%;height:100%;overflow:hidden;background:linear-gradient(180deg,#1d5577 0%,#5b8798 58%,#c3d0ce 59%,#507d86 60%,#143b53 100%)}.landscape:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b2b43 0%,transparent 45%)}.crossflag{position:absolute;right:55px;top:26px;width:48px;height:31px;background:#f5f7f7;z-index:2;box-shadow:0 3px 10px #071b2b55}.crossflag:before{content:"";position:absolute;left:14px;top:0;width:6px;height:31px;background:#28618b}.crossflag:after{content:"";position:absolute;left:0;top:12px;width:48px;height:6px;background:#28618b}.sun{position:absolute;width:80px;height:80px;border-radius:50%;background:#e5d7ae;right:155px;top:45px;opacity:.8}.ridge{position:absolute;bottom:65px;width:110%;height:115px;background:#315f69;clip-path:polygon(0 85%,20% 40%,35% 62%,54% 10%,72% 55%,88% 27%,100% 62%,100% 100%,0 100%)}.r2{background:#183f50;bottom:47px;transform:scaleX(-1);opacity:.9}.water{position:absolute;bottom:0;height:68px;width:100%;background:linear-gradient(180deg,#427b8b,#0d344b)}.tree{position:absolute;z-index:1;bottom:54px;width:0;height:0;border-left:25px solid transparent;border-right:25px solid transparent;border-bottom:92px solid #0b2d3b}.tree:after{content:"";position:absolute;top:48px;left:-18px;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:63px solid #0b2d3b}.t1{left:12%}.t2{left:25%;transform:scale(.75)}.t3{right:8%;transform:scale(1.1)}.landscape label{position:absolute;bottom:12px;right:16px;z-index:3;font-size:9px;letter-spacing:1px;color:#d6e4e8}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}.stats article{background:white;border:1px solid var(--line);border-radius:6px;padding:14px 16px}.stats small{display:block;color:#6b8090;font-size:9px;letter-spacing:1px;font-weight:700}.stats b{display:block;font-size:27px;line-height:1.35;color:#153d59}.stats span{font-size:10px;color:#83929d}.grid-main{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:white;border:1px solid var(--line);border-radius:6px;padding:17px 18px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panelhead h3{font-size:16px;margin:2px 0 0}.pill{display:inline-block;padding:4px 8px;border-radius:3px;font-size:8px;letter-spacing:.7px;font-weight:800}.amber{background:#f7f0df;color:#94722e}.blue{background:#e8f0f5;color:#376783}.decision{display:flex;gap:12px;padding:13px;background:#f6f8fa;border-left:3px solid var(--gold)}.decision-icon{width:24px;height:24px;border-radius:50%;background:#f1e7d1;color:#886b31;display:grid;place-items:center;font-weight:800;flex:none}.decision b{font-size:12px}.decision p{font-size:11px;color:#667987;margin:5px 0}.link{border:0;background:none;padding:0;color:#2c668c;font:700 10px inherit;cursor:pointer}.panelfoot{font-size:9px;color:#83919a;padding-top:10px}.activity{display:grid}.activity-row{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid #edf1f4}.activity-row:last-child{border:0}.activity-icon{width:26px;height:26px;background:#eaf1f5;color:#376783;border-radius:4px;display:grid;place-items:center;flex:none}.activity-row b{font-size:11px}.activity-row p{font-size:10px;color:#788995;margin:2px 0}.activity-row time{font-size:9px;color:#9aa7af}.lower{margin-top:14px}.map{height:145px;border-radius:4px;position:relative;overflow:hidden;background:linear-gradient(135deg,#dce9e7,#c8d9d7 50%,#e4e9e4);background-image:repeating-linear-gradient(25deg,transparent 0 28px,#ffffff55 29px 30px),repeating-linear-gradient(115deg,transparent 0 42px,#a9c1bc44 43px 44px)}.lake{position:absolute;background:#9fc3cf;opacity:.8;filter:blur(1px);border-radius:60% 40% 50% 50%;transform:rotate(-30deg)}.l1{width:60px;height:180px;left:42%;top:-20px}.l2{width:22px;height:100px;left:22%;top:40px;transform:rotate(25deg)}.borderline{position:absolute;right:16%;height:180px;top:-20px;border-left:2px dashed #b47d70;transform:rotate(18deg)}.place{position:absolute;font-size:9px;letter-spacing:.8px;font-weight:800;color:#254e63}.jo{left:48%;top:57%}.ku{left:23%;top:24%}.mapcaption{position:absolute;bottom:8px;left:9px;color:#657d85;font-size:7px;letter-spacing:1px}.priorities{list-style:none;margin:0;padding:0;display:grid;gap:10px}.priorities li{font-size:11px;color:#405767}.priorities i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:8px}.red{background:#b84d4d}.gold{background:#b99a55}.blue{background:#477e9f}.green{background:#4b9078}blockquote{margin:14px 0 0;padding:9px 12px;border-left:2px solid var(--gold);background:#f7f8f8;color:#657784;font:italic 11px Georgia,serif}.engine-note{margin-top:14px;background:#edf3f6;border:1px solid #d8e3e9;padding:12px 14px;border-radius:5px;display:flex;gap:12px;align-items:center}.engine-note>span:first-child{font-size:19px;color:#557d95}.engine-note div{flex:1}.engine-note b{font-size:9px;letter-spacing:.8px;color:#31546b}.engine-note p{font-size:10px;color:#6c7e89;margin:2px 0 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:14px 0 17px}.sectionhead h2{font-size:24px;margin:4px 0}.sectionhead p{margin:0;color:#71818d;font-size:12px}.reportlist,.casegrid,.peoplegrid{display:grid;gap:12px}.reportcard,.casecard,.person{background:white;border:1px solid var(--line);border-radius:6px;padding:16px}.reportcard{display:flex;justify-content:space-between;gap:20px;align-items:center}.reportcard.reviewed{opacity:.65}.meta{font-size:9px;color:#758b99;letter-spacing:.7px}.reportcard h3,.casecard h3{font-size:15px;margin:5px 0}.reportcard p,.casecard p{font-size:11px;color:#647987;margin:4px 0}.review{border:1px solid #cbd8df;background:#f6f9fa;border-radius:4px;padding:8px 10px;color:#315d77;font-size:10px;cursor:pointer;white-space:nowrap}.casegrid{grid-template-columns:repeat(2,1fr)}.casecard .question{margin-top:12px;padding:10px;background:#f4f7f8}.peoplegrid{grid-template-columns:repeat(3,1fr)}.person{display:flex;align-items:center;gap:12px}.initial{width:38px;height:38px;border-radius:50%;background:#e8f0f4;color:#315e78;display:grid;place-items:center;font-weight:700}.person b{font-size:12px;display:block}.person small{font-size:10px;color:#728490}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th{font-size:9px;letter-spacing:1px;color:#728491;padding:12px;border-bottom:1px solid var(--line)}td{padding:13px 12px;border-bottom:1px solid #edf1f3;font-size:11px}td b{color:#244e68}.tag{font-size:8px;letter-spacing:.7px;font-weight:800}.tag.green{color:#39765f}.tag.amber{color:#94722e}.tag.blue{color:#376783}footer{border-top:1px solid var(--line);margin-top:24px;padding:16px 0;color:#82919b;font-size:9px;letter-spacing:.8px}footer b{color:#315d77;letter-spacing:2px}footer span{float:right}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#071b2bcc;display:grid;place-items:center;padding:20px;z-index:5}.modalbox{position:relative;background:white;border-radius:7px;padding:25px;max-width:560px;width:100%;box-shadow:0 15px 60px #0004}.modalbox h2{margin:6px 0}.modalbox p,.modalbox li{font-size:12px;color:#627582}.modalbox h3{font-size:13px;margin-top:18px}.modalbox #close{position:absolute;right:12px;top:9px;border:0;background:none;font-size:25px;cursor:pointer}
 @media(max-width:900px){.sidebar{width:210px;flex-basis:210px}main{padding:0 20px 20px}.peoplegrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.app{display:block}.sidebar{width:100%;min-height:0;padding:12px 14px}.brand{padding:0 4px 12px}.brand strong{font-size:19px}.campaign,.side-label,.side-bottom{display:none}.sidebar nav{display:flex;overflow-x:auto;gap:4px}.nav{white-space:nowrap;padding:9px;font-size:11px}.nav em{display:none}main{padding:0 13px 18px}header{height:45px}.heading{padding:17px 0}.heading h1{font-size:23px}.office-state{padding:6px}.masthead{height:220px}.mast-copy{padding:22px;width:70%}.mast-copy h2{font-size:30px}.landscape{width:57%;opacity:.75}.crossflag{right:22px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stats article{padding:11px}.stats b{font-size:23px}.grid-main,.casegrid{grid-template-columns:1fr}.peoplegrid{grid-template-columns:1fr 1fr}.panel{padding:14px}.engine-note{align-items:flex-start;flex-wrap:wrap}.engine-note .pill{margin-left:30px}.sectionhead{align-items:flex-start;gap:10px}.reportcard{align-items:flex-start;flex-direction:column}.reportcard button{align-self:flex-end}footer span{float:none;display:block;margin-top:5px}}
 
-/* SISU 0.3 autonomous operations */
+/* SIS 0.3 autonomous operations */
 .engine-panel{margin-top:18px;background:#fff;border:1px solid #d9e1e5;border-radius:12px;padding:22px;box-shadow:0 2px 8px rgba(12,38,55,.04)}
 .engine-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
 .engine-metrics>div{background:#f1f5f7;border:1px solid #e0e8ec;border-radius:8px;padding:13px}
@@ -14,8 +14,8 @@
 .reportcard.auto{border-left:4px solid #3d829b}
 @media(max-width:650px){.engine-metrics{grid-template-columns:1fr}.engine-actions{align-items:flex-start;flex-direction:column}}
 
-/* SISU 0.4 — Finnish civic-patriotic visual identity */
-:root{--sisu-blue:#0b2d45;--sisu-deep:#061a29;--sisu-ice:#eaf2f6;--sisu-white:#f8fbfc;--sisu-gold:#c5a45b}
+/* British SIS visual identity */
+:root{--sis-blue:#0b2d45;--sis-deep:#061a29;--sis-ice:#eaf2f6;--sis-white:#f8fbfc;--sis-gold:#c5a45b}
 body{background:#edf2f5}
 .sidebar{background:linear-gradient(180deg,#061a29 0%,#0a2b42 100%)}
 .brand strong{letter-spacing:.18em}
@@ -25,7 +25,7 @@ body{background:#edf2f5}
 .crest span,.crest i{display:none}
 .campaign{border-color:rgba(197,164,91,.5);background:linear-gradient(110deg,#12374f,#0d2a40)}
 .campaign b{letter-spacing:.13em}
-.nav.active{border-left-color:var(--sisu-gold)}
+.nav.active{border-left-color:var(--sis-gold)}
 .masthead{border:1px solid rgba(197,164,91,.32);box-shadow:0 10px 30px rgba(8,31,47,.12)}
 .mast-copy{background:linear-gradient(145deg,#092a41,#12415d)}
 .mast-copy h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.025em}
@@ -44,7 +44,7 @@ body{background:#edf2f5}
 footer{border-top:1px solid #d5e0e6}
 @media(max-width:650px){.national-principles{grid-template-columns:1fr}}
 
-/* SISU 0.5 — corrected primary mark */
+/* SIS 0.5 — corrected primary mark */
 .crest{
   width:46px!important;
   height:46px!important;
@@ -79,7 +79,7 @@ footer{border-top:1px solid #d5e0e6}
   transform:translateY(-50%)!important;
 }
 
-/* SISU 0.6 — substantive reports and decision interaction */
+/* SIS 0.6 — substantive reports and decision interaction */
 .reportcard{display:block!important}
 .reportcard .report-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .reportcard .report-summary{color:#526a78;line-height:1.55;margin:10px 0 14px}
@@ -106,7 +106,7 @@ footer{border-top:1px solid #d5e0e6}
 .situation-log .log-item small{color:#718493}
 @media(max-width:650px){.report-actions{align-items:stretch}.report-open,.report-actions .review{flex:1}}
 
-/* SISU 0.7 — high-detail regional map */
+/* SIS 0.7 — high-detail regional map */
 .map-shell{border:1px solid #d4e0e6;border-radius:9px;overflow:hidden;background:#f4f7f8}
 .map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#f8fafb;border-bottom:1px solid #dbe4e8}
 .map-tabs{display:flex;gap:5px}
@@ -114,18 +114,18 @@ footer{border-top:1px solid #d5e0e6}
 .map-style.active{background:#123b54;color:#fff;border-color:#123b54}
 .map-layers{display:flex;gap:12px;flex-wrap:wrap}
 .map-layers label{font-size:11px;color:#526b79;display:flex;gap:5px;align-items:center}
-#sisu-map{height:410px;width:100%;z-index:1;background:#dce8ec}
+#sis-map{height:410px;width:100%;z-index:1;background:#dce8ec}
 .map-legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;padding:9px 12px;font-size:10px;color:#657b88;background:#f8fafb}
 .map-legend span{display:flex;align-items:center;gap:6px}
 .map-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .legend-city{background:#1d688c}.legend-case{background:#c69e4c}
 .map-credit{margin-left:auto}
 .leaflet-popup-content-wrapper{border-radius:7px}
-.sisu-popup b{display:block;color:#123b54;margin-bottom:4px}
-.sisu-popup small{color:#637b89}
-@media(max-width:650px){#sisu-map{height:330px}.map-toolbar{align-items:flex-start}.map-credit{margin-left:0}}
+.sis-popup b{display:block;color:#123b54;margin-bottom:4px}
+.sis-popup small{color:#637b89}
+@media(max-width:650px){#sis-map{height:330px}.map-toolbar{align-items:flex-start}.map-credit{margin-left:0}}
 
-/* SISU 0.8 — playable situations */
+/* SIS 0.8 — playable situations */
 .play-intro{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 16px;padding:18px}
 .play-intro h3{margin:5px 0}.play-intro p{margin:4px 0;color:var(--muted);font-size:13px}
 .pace-switch{display:flex;gap:7px;flex-wrap:wrap}
@@ -149,7 +149,7 @@ footer{border-top:1px solid #d5e0e6}
 @media(max-width:850px){.situation-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.situation-grid,.choice-list,.situation-facts{grid-template-columns:1fr}.play-intro{align-items:flex-start}}
 
-/* SISU 0.9 — team chat */
+/* SIS 0.9 — team chat */
 .chat-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:stretch}
 .chat-roster{padding:12px}.chat-roster .panelhead{padding:4px 4px 10px}
 .chat-person{display:flex;gap:10px;align-items:center;width:100%;padding:10px 8px;border:0;border-radius:7px;background:transparent;text-align:left;cursor:pointer;color:#24485c}
@@ -175,7 +175,7 @@ footer{border-top:1px solid #d5e0e6}
 .chat-typing{font-size:11px;color:#7b8c95;padding:0 17px 8px}
 @media(max-width:780px){.chat-layout{grid-template-columns:1fr}.chat-roster{padding:8px}.chat-roster #chat-roster{display:flex;overflow-x:auto;gap:5px}.chat-person{min-width:145px}.chat-main{min-height:520px}.chat-message{max-width:94%}}
 
-/* SISU 1.0 — shared campaign memory presentation */
+/* SIS 1.0 — shared campaign memory presentation */
 .chat-context{align-items:center;flex-wrap:wrap}
 .chat-context span{flex:1;min-width:180px}
 .chat-export{border:1px solid #cbd9df;background:#fff;color:#31566c;border-radius:5px;padding:6px 9px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
@@ -183,7 +183,7 @@ footer{border-top:1px solid #d5e0e6}
 .chat-memory-note{font-size:10px;color:#758995;padding:8px 16px;border-bottom:1px solid #e6ecef;background:#fff}
 
 
-/* SISU 1.1 — Director's Desk */
+/* SIS 1.1 — Director's Desk */
 #command .command-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:18px;margin:18px 0}
 #command .command-panel{padding:22px}
 #command form{display:grid;gap:9px}
@@ -213,17 +213,17 @@ footer{border-top:1px solid #d5e0e6}
 #command .engine-footnote{margin:15px 0}
 @media(max-width:850px){#command .command-grid{grid-template-columns:1fr}#command .command-row{grid-template-columns:1fr}}
 
-/* SISU 1.1 — direct message inbox */
+/* SIS 1.1 — direct message inbox */
 .dm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;margin:0 0 16px;background:rgba(17,43,62,.55);border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}.dm-list{display:grid;gap:12px}.dm-card{padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px}.dm-card.read{border-left-color:var(--line);opacity:.78}.dm-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.dm-card-top b{display:block;color:var(--text)}.dm-card-top small{display:block;color:var(--muted);margin-top:4px}.dm-card h3{margin:15px 0 8px;font-size:16px}.dm-card p{color:var(--text);line-height:1.65;white-space:pre-wrap}.dm-actions{display:flex;gap:14px;align-items:center;margin-top:16px}.dm-card .pill.red{color:#ff9a9a;background:rgba(170,45,45,.16)}
 
 
-/* SISU 2.0 — National Headquarters */
+/* SIS 2.0 — National Headquarters */
 .world-grid,.briefing-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:18px;margin:18px 0}.watchlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.watchlist>div{padding:14px 0;border-bottom:1px solid var(--line)}.watchlist b{font-size:14px}.watchlist p,.division-grid p{font-size:12px;color:var(--muted);line-height:1.55;margin:5px 0 0}.source-links{display:grid;gap:0}.source-links a{display:flex;justify-content:space-between;gap:10px;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13px;font-weight:700}.source-links a:hover{color:var(--gold)}.source-links a span{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}.brief-list{padding-left:20px}.brief-list li{padding:10px 0 10px 5px}.brief-list p{font-size:12px;color:var(--muted);margin:4px 0}.brief-status{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.brief-status b{color:var(--amber);font-size:11px;text-transform:uppercase}.division-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.division-grid article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-height:150px}.division-grid article>span{font-size:11px;color:var(--gold);letter-spacing:.12em;font-weight:800}.division-grid h3{font-size:15px;margin:12px 0 0}.org-note{margin-top:18px}.org-note p{color:var(--muted);font-size:12px;line-height:1.6}.world-lead{min-width:0}@media(max-width:1000px){.division-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.world-grid,.briefing-grid{grid-template-columns:1fr}}@media(max-width:600px){.division-grid{grid-template-columns:1fr 1fr}.watchlist{grid-template-columns:1fr}.source-links a{font-size:12px}}
 
-/* SISU 2.0.1 — aggregated public news desk */
+/* SIS 2.0.1 — aggregated public news desk */
 .news-desk{margin-top:16px}.news-desk .panelhead{align-items:flex-start;gap:16px}.news-desk .panelhead p{margin:5px 0 0}.news-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;margin:12px 0}.news-filters{display:flex;gap:6px;flex-wrap:wrap}.news-filter{border:1px solid var(--line);background:#fff;color:#526a7a;padding:7px 10px;border-radius:4px;font:700 10px inherit;cursor:pointer}.news-filter.active{background:#123b53;color:white;border-color:#123b53}.news-status{font-size:10px;color:#748694}.news-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.news-card{border:1px solid #e2e9ed;border-radius:6px;padding:13px 14px;background:#fbfcfd;min-width:0}.news-card-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}.news-source{font-size:9px;letter-spacing:.8px;text-transform:uppercase;font-weight:800;color:#55748a}.news-date{font-size:9px;color:#87949d}.news-card h4{margin:0 0 7px;font-size:13px;line-height:1.4}.news-card h4 a{color:#173f59;text-decoration:none}.news-card h4 a:hover{text-decoration:underline}.news-card p{margin:0;color:#627582;font-size:11px;line-height:1.55}.news-empty{grid-column:1/-1;padding:25px;text-align:center;color:#718493;background:#f5f8fa;border-radius:5px;font-size:12px}.news-tag{display:inline-block;background:#edf3f6;color:#45677d;border-radius:3px;padding:3px 6px;font-size:8px;font-weight:800;letter-spacing:.5px;margin-top:9px}.news-error{color:#8a5a32;background:#fbf6eb;border:1px solid #eee1c6;padding:11px;border-radius:5px;font-size:11px;grid-column:1/-1}.news-desk .primary{white-space:nowrap}@media(max-width:760px){.news-items{grid-template-columns:1fr}.news-desk .panelhead{flex-direction:column}.news-desk .primary{width:100%}}
 
-/* SISU 2.0.2 — directorate profiles and national live situations */
+/* SIS 2.0.2 — directorate profiles and national live situations */
 .directorate-hint{font-size:13px;color:var(--muted);margin:4px 0 12px}
 .division-grid>button{font:inherit;text-align:left;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:3px;transition:border-color .15s,transform .15s}
 .division-grid>button:hover{border-color:var(--gold);transform:translateY(-2px)}
@@ -263,12 +263,12 @@ footer{border-top:1px solid #d5e0e6}
 .performance-history{margin-top:12px;font-size:12px;color:var(--muted)}.performance-history article{padding:10px 0;border-top:1px solid var(--line)}
 @media(max-width:760px){.performance-grid{grid-template-columns:1fr 1fr}}@media(max-width:480px){.performance-grid{grid-template-columns:1fr}}
 
-/* SISU 2.3 — national roster and expanded situation workbench */
+/* SIS 2.3 — national roster and expanded situation workbench */
 .people-toolbar,.situation-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 14px;margin:0 0 13px;background:#eaf1f5;border:1px solid #d8e3e9;border-radius:5px;color:#496273;font-size:10px}.peoplegrid{grid-template-columns:repeat(3,minmax(0,1fr))}.person{min-height:78px}.person .initial{flex:none}.person small{line-height:1.55}.situation-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.situation-card{display:flex;flex-direction:column;align-items:flex-start;min-height:205px}.situation-card h3{font-size:15px;line-height:1.3}.situation-card p{flex:1}.situation-card .review{margin-top:12px;background:#eaf1f5;border-color:#cbd9e1;color:#244e68;font-weight:800;letter-spacing:.35px}.situation-work{scroll-margin-top:18px}.dossier-sources{display:flex;flex-direction:column;gap:8px}.dossier-link{display:inline-block;margin:3px 10px 3px 0;color:#28658a;font-size:11px;font-weight:700;text-decoration:none}.dossier-link:hover{text-decoration:underline}.choice-btn{width:100%;text-align:left}.choice-btn b{display:block}.choice-btn span{display:block;margin-top:5px}.engine-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;color:#71818d;font-size:10px}.outcome{padding:12px 14px;margin:12px 0;background:#f3f6f8;border-left:3px solid var(--gold);font-size:11px;line-height:1.55}.dossier-note{margin:14px 0;padding:12px 14px;background:#edf3f6;border:1px solid #d8e3e9;border-radius:5px;color:#526b7a;font-size:11px;line-height:1.6}
 @media(max-width:900px){.peoplegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.situation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.people-toolbar,.situation-toolbar{align-items:flex-start;flex-direction:column}.peoplegrid,.situation-grid{grid-template-columns:1fr}}
 
-/* SISU 2.4 — unified situation-room palette and readable assessment hierarchy */
+/* SIS 2.4 — unified situation-room palette and readable assessment hierarchy */
 .situation-toolbar,.people-toolbar{background:#142536;border:1px solid #2b4255;color:#b7c7d5}
 .situation-card{background:#142536;border:1px solid #2b4255;border-top:2px solid #42677d;color:#e6edf3;box-shadow:0 5px 16px rgba(0,0,0,.12)}
 .situation-card:hover{border-color:#527d94;transform:translateY(-1px)}
@@ -288,7 +288,7 @@ footer{border-top:1px solid #d5e0e6}
 .choice-btn:hover{background:#203d50;border-color:#6c9bb2}.choice-btn b{color:#edf4f8}.choice-btn span{color:#b6c6d1;line-height:1.5}
 .outcome{background:#1a3040;border-left-color:#c29a52;color:#cbd6de;border-radius:5px}.engine-actions{color:#9eb0bd}
 #situation-list .situation-card .review:focus-visible,.choice-btn:focus-visible,.dossier-link:focus-visible{outline:2px solid #d8b875;outline-offset:2px}
-/* SISU 2.5 — interactive investigation workspace */
+/* SIS 2.5 — interactive investigation workspace */
 .modalbox:has(.case-work-grid){max-width:980px;max-height:92vh;overflow:auto}
 .case-work-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
 .case-work-panel{background:#f7f9fa;border:1px solid #dce5eb;border-radius:6px;padding:15px;min-width:0}

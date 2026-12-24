@@ -1,6 +1,6 @@
 /* FFO v2.5 — shared event projection and refresh surface. */
 (()=>{
- const KEY='ffoIntegrationProjectionV24';
+ const KEY='sisIntegrationProjectionV1';
  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{"events":[]}')}catch{return {events:[]}}};
  const write=x=>localStorage.setItem(KEY,JSON.stringify(x));
  function project(e){const p=read();p.events.unshift(e);p.events=p.events.slice(0,1000);p.lastEventAt=e.at;write(p);

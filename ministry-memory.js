@@ -1,6 +1,6 @@
 /* FFO 2.1 persistent director-level memory + meeting intelligence */
 (()=>{
- const KEY='ffoMinistryMemoryV21', END=window.FFO_BACKEND_CONFIG?.stateEndpoint;
+ const KEY='sisInstitutionalMemoryV1', END=window.FFO_BACKEND_CONFIG?.stateEndpoint;
  const seed={version:1,positions:[],decisions:[],commitments:[],relationships:{},staffNotes:[],meetingProposals:[],updatedAt:null};
  let memory;try{memory={...seed,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{memory={...seed}};
  const saveLocal=()=>{memory.updatedAt=new Date().toISOString();localStorage.setItem(KEY,JSON.stringify(memory));};

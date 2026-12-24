@@ -1,2 +1,2 @@
-// Cloud state sync is disabled in this standalone SIS conversion. No Finnish Foreign Office or SISU endpoint is used.
+// Standalone SIS campaign: local browser storage only.
 window.FFO_BACKEND_CONFIG = { stateEndpoint: "" };
