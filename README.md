@@ -1,22 +1,24 @@
-# Finnish Foreign Office v2.2 — Connected Simulation Engine
+# Finnish Foreign Office v2.3 — Central Connection Layer
 
-This release replaces the v2.0/v2.1-labelled dashboard with a visible v2.2 build and adds a central event ledger with automatic evaluation.
+This release prioritizes the connection layer before adding more gameplay screens.
 
-## Automatic evaluation
-- Meeting completion is recorded by concluding the live meeting room; the meeting transcript becomes the evidence record.
-- Diplomatic replies are recorded when sent.
-- Routine delegated staff tasks auto-complete after their simulated delivery interval and produce a completion report.
-- Missed task deadlines are evaluated on day advancement and affect the score.
-- Score dimensions are updated by game events; users do not manually check off work.
+## What changed
+- `connection.js` boots before application modules, loads the shared Worker state, hydrates FFO browser records, then loads the application modules in their existing dependency order.
+- All FFO-prefixed localStorage writes are captured and debounced into one central `/state` snapshot. The existing systems module no longer overwrites the shared KV record with its isolated systems-only object.
+- The snapshot includes campaign, ministry systems, memory, gameplay, score ledger and event records. Browser storage remains a local cache; Cloudflare KV is the shared server-side record.
+- Cable responses now emit a central ledger event, create a ministerial memory decision, and create evidence for automatic scoring/deliverable evaluation.
+- A visible sync indicator reports local/server status.
+- The dashboard visibly identifies itself as v2.3.
 
-## Install
-1. Replace the GitHub Pages repository contents with this folder's contents.
-2. Deploy `index.js` from `FFO-Chat-Worker-v2.2.zip` to `finnish-foreign-office-chat` only.
-3. Keep Workers AI binding `AI` and KV binding `STATE`.
-4. Verify `/health` and `/memory` after deployment.
+## Deploy
+1. Replace the GitHub Pages repository contents with this package's contents.
+2. Deploy the Worker `index.js` from the companion v2.3 Worker package to `finnish-foreign-office-chat`.
+3. Keep the `AI` binding and bind `STATE` to the existing Cloudflare KV namespace `FFO_STATE`.
+4. Keep `backend-config.js` pointed at `https://finnish-foreign-office-chat.doylewyoungiii.workers.dev/state`.
+5. Do not deploy to or modify the SISU Worker.
 
-## Persistence and limits
-The event ledger currently persists in browser local storage. Ministerial memory and system state can sync through the Worker KV endpoints when `STATE` is bound. Browser-local data is not automatically merged across devices. This release does not claim remote deployment or cross-device sync until verified in the live environment. Routine staff task completion is simulated, not an external real-world action.
-
-## Chat safety
-The dashboard uses only `https://finnish-foreign-office-chat.doylewyoungiii.workers.dev/chat`. The SISU hostname is explicitly forbidden. Do not deploy this Worker to SISU.
+## Important limitations
+- Cloudflare KV is eventually consistent and this implementation is designed for one ministry/player writer, not concurrent multi-user editing. Simultaneous tabs/devices can still create last-write-wins conflicts.
+- The Worker `/state` API is not authenticated. Treat the game as non-sensitive fictional data; do not put real confidential or personal information in it. Add access control before any real sensitive use.
+- This connection layer synchronizes existing module records; it does not magically make every old UI action semantically complete. Cable response is wired to the central event ledger as a concrete integration example. Additional actions should emit typed events through `FFO_LEDGER.emit` and/or `FFO_CONNECTION.record`.
+- No remote deployment or live browser test has been performed from this build environment.

@@ -33,7 +33,7 @@
   <button class="nav" data-view="game-room">◈ &nbsp; Campaign & scorecard</button>
   <button class="nav" data-view="missives">✉ &nbsp; Diplomatic missives</button>
  </nav>
- <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional diplomatic records</small></div></div><div class="build">FOREIGN OFFICE · VERSION 2.2</div></div>
+ <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional diplomatic records</small></div></div><div class="build">FOREIGN OFFICE · VERSION 2.3</div></div>
 </aside>
 <main>
 <header><div class="crumb">GOVERNMENT OF FINLAND <b>/</b> FOREIGN MINISTRY <b>/</b> HELSINKI</div><div class="topright"><span id="localclock">--:--</span><span class="user">DY</span></div></header>
@@ -106,8 +106,8 @@
 
 <section id="game-room" class="view hidden"><div class="sectionhead"><div><small>MINISTERIAL PERFORMANCE · CAMPAIGN CONTROL</small><h2>Campaign & scorecard</h2><p>Your record reflects decisions, deliverables, deadlines and diplomatic outcomes. Scores are game mechanics, not real-world assessments.</p></div><span class="pill purple">MINISTERIAL PERFORMANCE</span></div><div class="metric-grid" id="ffo-score-grid"></div><div class="two-col"><article class="panel"><div class="panelhead"><div><small>DELIVERABLE REGISTER</small><h3>Work that moves the campaign</h3></div><button class="primary" id="ffo-new-deliverable">＋ New deliverable</button></div><div id="ffo-deliverables"></div></article><article class="panel"><div class="panelhead"><div><small>CAMPAIGN RECORD</small><h3>Recent decisions & consequences</h3></div></div><div id="ffo-game-log"></div></article></div></section>
 <section id="missives" class="view hidden"><div class="sectionhead"><div><small>FORMAL DIPLOMATIC CORRESPONDENCE · TURN-BASED</small><h2>Diplomatic missives</h2><p>Receive formal notes, prepare replies and advance correspondence through diplomatic turns.</p></div><button class="primary" id="ffo-new-missive">＋ Draft missive</button></div><div id="ffo-missive-list" class="scenario-grid"></div></section>
-<footer><b>FINLAND</b> · MINISTRY FOR FOREIGN AFFAIRS <span>FICTIONAL DIPLOMATIC TRAINING & ENTERTAINMENT SIMULATION</span></footer>
+<footer><span id="ffo-sync-status">Connecting ministry records…</span> · <b>FINLAND</b> · MINISTRY FOR FOREIGN AFFAIRS <span>FICTIONAL DIPLOMATIC TRAINING & ENTERTAINMENT SIMULATION</span></footer>
 </main></div>
 <div class="modal hidden" id="modal"><div class="modalbox"><button id="close">×</button><div id="modalbody"></div></div></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="chat-config.js"></script><script src="news-config.js"></script><script src="app.js"></script><script src="systems.js"></script><script src="ministry-memory.js"></script><script src="score-engine.js"></script><script src="gameplay.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="chat-config.js"></script><script src="news-config.js"></script><script src="connection.js"></script>
 </body></html>
