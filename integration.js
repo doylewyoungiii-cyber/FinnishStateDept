@@ -1,4 +1,4 @@
-/* FFO v2.4 — shared event projection and refresh surface. */
+/* FFO v2.5 — shared event projection and refresh surface. */
 (()=>{
  const KEY='ffoIntegrationProjectionV24';
  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{"events":[]}')}catch{return {events:[]}}};

@@ -1,15 +1,14 @@
-# Finnish Foreign Office v2.4 — Connected Event Projection
+# Finnish Foreign Office v2.5 — Cable-originated Situation Lifecycle
 
-This release fixes the C-005 cable-response integration path. The response is written to the campaign decision record, systems cable record, institutional memory, central event ledger, connection event stream and evidence-based scoring ledger. It is synchronized through the dedicated Worker STATE KV endpoint.
+Every existing incoming cable is seeded as a persistent situation case. A ministerial response records the first direction, changes the case stage, and commissions a follow-up task selected from the wording of the instruction. Case history is displayed on the Situation Board.
 
 ## Deploy
-1. Replace GitHub Pages files with this folder's contents.
-2. Deploy the paired Worker v2.4 index.js to `finnish-foreign-office-chat`.
-3. Keep `AI` and `STATE` bindings.
-4. Do not modify SISU.
+1. Replace the GitHub Pages files with the contents of this folder.
+2. Keep the dedicated Finnish Foreign Office Worker and existing STATE KV binding from v2.4.
+3. Do not modify SISU.
 
 ## Acceptance test
-Open C-005, submit a non-empty ministerial response, then inspect the cable register, ministerial decisions, memory, scorecard/deliverables and refresh the page. The response should remain and the cable should show `Ministerial response submitted`. This is evidence of submission, not proof that the policy objective was achieved.
+Open an incoming cable, submit a ministerial recommendation mentioning a review, meeting/consultation, response, or negotiation. Open Situation Board: the case should appear under Active with the recommendation and a commissioned follow-up. Refresh and verify it remains.
 
-## Limitations
-KV is eventually consistent and this single-player prototype has no authentication or concurrent-write conflict resolution. Do not store real sensitive information. Live remote deployment is not performed by this package.
+## Scope and limitations
+This release establishes the first cable-to-case workflow and persistent case history. Follow-up tasks are commissioned, not automatically completed. The wording-based routing is a prototype heuristic, not semantic adjudication. Server persistence uses the existing v2.4 localStorage-to-KV bridge; live multi-device conflict handling and live deployment have not been verified. A meeting proposal is currently represented as a case task; it does not silently book a ministerial meeting.

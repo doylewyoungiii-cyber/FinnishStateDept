@@ -1,4 +1,4 @@
-/* FFO v2.4 — evidence-based evaluation. Submission is not the same as success. */
+/* FFO v2.5 — evidence-based evaluation. Submission is not the same as success. */
 (()=>{
  const KEY='ffoSimulationLedgerV24';
  const seed={version:'2.4',events:[],deliverables:[],score:{strategy:60,credibility:60,execution:60,relationships:60,crisis:60},commitments:[],lastEvaluatedDay:0};

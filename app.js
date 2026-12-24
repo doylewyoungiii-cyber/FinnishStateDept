@@ -199,6 +199,7 @@ function openCable(id){
   window.FFO_LEDGER?.emit('cable_response_submitted',{cableId:id,decisionId:decision.id,summary:`Ministerial response submitted to ${c.subject}: ${response.slice(0,700)}`});
   window.FFO_MEMORY?.add('decision',`Cable ${id} · ${c.subject}: ${response}`,{source:'Diplomatic correspondence',cableId:id,decisionId:decision.id});
   window.FFO_CONNECTION?.record('cable_response_submitted',{cableId:id,decisionId:decision.id,subject:c.subject,response});
+  window.FFO_CASES?.recommend(id,response,decision.id);
   save();renderCables();renderOverview();renderBriefing();$('#modal').classList.add('hidden');window.FFO_INTEGRATION?.refresh();};
  $('#cable-task').onclick=()=>{const task={id:'T-'+Date.now(),title:`Follow up: ${c.subject}`,subject:c.subject,body:'Follow up: '+c.recommendation,owner:c.from,status:'Open',priority:c.priority,due:(window.FFO_SYSTEMS?.getState?.().day||1)+2};state.tasks.unshift(task);window.FFO_SYSTEMS?.addTask?.(task);window.FFO_LEDGER?.emit('task_commissioned',{taskId:task.id,summary:`Follow-up assigned: ${task.title}`});window.FFO_MEMORY?.add('commitment',`Follow-up on cable ${id}: ${task.title}`,{source:'Cable tasking',taskId:task.id});save();renderDesk();renderOverview();$('#modal').classList.add('hidden');window.FFO_INTEGRATION?.refresh();};
 }
