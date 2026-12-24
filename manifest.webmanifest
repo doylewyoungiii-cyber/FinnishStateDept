@@ -1,9 +1,9 @@
 {
-  "name": "British SIS Director-General Campaign",
+  "name": "British SIS Campaign",
   "short_name": "SIS Campaign",
-  "start_url": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#071b2b",
+  "background_color": "#f1f4f5",
   "theme_color": "#071b2b",
   "icons": []
 }
