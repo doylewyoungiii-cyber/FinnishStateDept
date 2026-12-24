@@ -1,17 +1,35 @@
-# Finnish Foreign Office v2.7 — Situation Room & Correspondence Repair
+# Finnish Foreign Office — FO-001 playable scenario build
 
-## What changed
-- The Minister’s Situation Room is the primary dashboard and now contains the live situation/case board plus the ministerial task and decision register.
-- Removed the separate Minister’s Desk and separate Situation Board navigation entries.
-- Added an outgoing diplomatic cable composer with recipient, priority, handling, subject, message and optional case attachment. Dispatches are recorded in the simulation and linked to a persistent case.
-- Incoming cable review continues to create a case and route your ministerial direction to staff.
-- Internal navigation returns to the Situation Room where appropriate.
+A fictional Finnish Foreign Ministry simulator. The player is Doyle Young, Foreign Minister. This build makes **FO-001: Nordic Security Consultation** fully playable while leaving the other seven scenarios on their existing scenario flow.
 
-## Install
-Replace the GitHub Pages dashboard files with the contents of this ZIP. Keep the existing dedicated Finnish Foreign Office Worker and its `STATE` KV binding. Do not modify SISU.
+## Files
 
-## Cable behavior
-Outgoing cable dispatch is simulated and recorded locally / synchronized through the existing FFO Worker state bridge. It does not transmit real diplomatic messages.
+- `index.html` — existing application shell and navigation.
+- `styles.css` — existing visual system plus a compact, mobile-first FO-001 interface.
+- `connection.js` — loads the browser scripts in a fixed order.
+- `chat-config.js` — existing optional chat endpoint configuration.
+- `fo001-data.js` — separate FO-001 country, directorate, offer, tone and commitment data.
+- `fo001-engine.js` — deterministic scenario rules, partner responses, score changes, escalation and endings.
+- `app.js` — existing screens and functions, with FO-001 wired into the scenario view.
+- `manifest.webmanifest` — existing web-app metadata.
+- `assets/sisu-mark.svg` — local application icon referenced by the page and manifest.
+- `backend-config.js` — retained as supplied, but **not loaded**. Cloud saving remains off.
 
-## Verification
-JavaScript syntax, internal navigation targets, and archive integrity were checked. This package has not been tested in a live deployed browser.
+## Play FO-001
+
+1. Open **Diplomatic scenarios** and select **FO-001 · Nordic Security Consultation**.
+2. Each simulation day starts with three major actions.
+3. Send structured proposals, consult Sweden or Norway, commission one of three directors, or conduct domestic consultation. Free-text notes are recorded but never award points by themselves.
+4. Advance the simulation day to receive delayed Swedish and Norwegian responses and progress the diplomatic situation.
+5. Ignoring the initiative triggers escalating diplomatic consequences. The game determines success, compromise or failure; withdrawal is an explicit ministerial choice.
+6. The Prime Minister's review records the actual actions and score-change ledger.
+
+## Persistence and boundaries
+
+All campaign data remains in browser `localStorage` under the existing `ffoCampaignV1` key. FO-001 is added under `scenarioState['FO-001']`; existing saves and other scenario records are retained. The engine is deterministic and does not require the AI chat service. The chat service is optional color only and does not decide any FO-001 outcome.
+
+This is a fictional simulation. It does not contact real governments or diplomatic missions. It does not use `backend-config.js` or cloud saving.
+
+## Publish
+
+Upload the contents of this folder to the root of the GitHub Pages repository. Ensure all listed JavaScript and CSS files are uploaded together. No build step or framework is required.
