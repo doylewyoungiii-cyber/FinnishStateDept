@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const app=fs.readFileSync(__dirname+'/app.js','utf8');
+assert(app.includes('function createReplacement()'));
+assert(app.includes('s.active=false'));
+assert(app.includes('state.missionArchive'));
+assert(app.includes('New operation opened'));
+assert(app.includes('INTELLIGENCE OPERATION'));
+const sys=fs.readFileSync(__dirname+'/systems.js','utf8');
+assert(sys.includes("$('#advance-day')"));
+assert(sys.includes('function advanceDay()'));
+console.log('SIS campaign static checks passed');
