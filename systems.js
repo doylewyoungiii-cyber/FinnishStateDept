@@ -120,7 +120,12 @@
   $('#meeting-form')?.addEventListener('submit',e=>{e.preventDefault();data.meetings.push({id:'M-'+Date.now(),title:$('#meeting-title').value.trim(),participants:$('#meeting-participants').value.trim(),day:Number($('#meeting-day').value),format:$('#meeting-format').value,owner:$('#meeting-owner').value,purpose:$('#meeting-purpose').value.trim(),status:'Scheduled'});log('MEETING SCHEDULED',$('#meeting-title').value.trim(),`Scheduled for Day ${$('#meeting-day').value}.`);persist();e.target.reset();renderAllSystems();});
   $('#admin-form')?.addEventListener('submit',e=>{e.preventDefault();const t={id:'T-'+Date.now(),title:$('#admin-title').value.trim(),owner:$('#admin-owner').value,due:Number($('#admin-due').value),priority:$('#admin-priority').value,disposition:$('#admin-disposition').value,notes:$('#admin-notes').value.trim(),status:'Open',createdDay:data.day};data.tasks.unshift(t);data.history.unshift({day:data.day,title:`Task assigned: ${t.title}`,body:`Assigned to ${t.owner}. ${t.disposition}.`});log('TASKING',t.title,`Assigned to ${t.owner}; due Day ${t.due}.`);persist();e.target.reset();renderAllSystems();});
   // Hook legacy cable/agreement records into the shared systems state without replacing their existing UI.
-  window.FFO_SYSTEMS = {getState:()=>data, persist, countries, advanceDay, addCable:c=>{data.cables.unshift({...c,id:c.id||'C-'+Date.now(),day:data.day,reviewed:false});persist();renderAllSystems();}, addAgreement:a=>{data.agreements.unshift(a);persist();renderAllSystems();}};
+  window.FFO_SYSTEMS = {getState:()=>data, persist, countries, advanceDay,
+    addCable:c=>{const item={...c,id:c.id||'C-'+Date.now(),day:data.day,reviewed:false};data.cables.unshift(item);persist();renderAllSystems();return item;},
+    updateCable:(id,patch)=>{let item=data.cables.find(x=>x.id===id);if(!item){item={id,day:data.day};data.cables.unshift(item);}Object.assign(item,patch);persist();renderAllSystems();return item;},
+    addTask:t=>{const item={...t,id:t.id||'T-'+Date.now(),createdDay:data.day,status:t.status||'Open'};data.tasks.unshift(item);data.history.unshift({day:data.day,title:`Task assigned: ${item.title||item.subject||'Ministerial follow-up'}`,body:`Assigned to ${item.owner||'Ministry'}.`});persist();renderAllSystems();return item;},
+    addAgreement:a=>{const item={...a};data.agreements.unshift(item);persist();renderAllSystems();return item;}
+  };
   // Keep country and daily simulation panels current when opened.
   document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(['countries','simulation','meetings','administration'].includes(b.dataset.view))renderAllSystems();}));
   renderAllSystems();

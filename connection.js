@@ -1,4 +1,4 @@
-/* FFO v2.3 — single authoritative cross-module persistence bridge.
+/* FFO v2.4 — single authoritative cross-module persistence bridge.
    All FFO localStorage records are snapshotted to the dedicated Worker STATE KV.
    This is single-ministry/single-writer storage, not a multi-user database. */
 (()=>{
@@ -16,7 +16,7 @@
   }ready=true;if(status())status().textContent='All ministry systems synced';
  }catch(e){ready=true;if(status())status().textContent='Local save · server unavailable';console.warn('FFO remote hydration unavailable',e)}}
  Storage.prototype.setItem=function(k,v){originalSet.call(this,k,v);if(this===localStorage&&(PREFIXES.some(p=>String(k).startsWith(p))||LEGACY.includes(String(k))))schedule()};
- window.FFO_CONNECTION={schedule,push,snapshot,ready:()=>ready,record(type,detail={}){const key='ffoConnectionEventsV23';let a=[];try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch{}a.unshift({id:'CE-'+Date.now(),type,at:new Date().toISOString(),...detail});originalSet.call(localStorage,key,JSON.stringify(a.slice(0,1000)));schedule();return a[0]},async boot(){await hydrate();for(const src of ['app.js','systems.js','ministry-memory.js','score-engine.js','gameplay.js'])await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(Error('Could not load '+src));document.body.appendChild(s)});schedule()}};
+ window.FFO_CONNECTION={schedule,push,snapshot,ready:()=>ready,record(type,detail={}){const key='ffoConnectionEventsV23';let a=[];try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch{}a.unshift({id:'CE-'+Date.now(),type,at:new Date().toISOString(),...detail});originalSet.call(localStorage,key,JSON.stringify(a.slice(0,1000)));schedule();return a[0]},async boot(){await hydrate();for(const src of ['app.js','systems.js','ministry-memory.js','score-engine.js','integration.js','gameplay.js'])await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(Error('Could not load '+src));document.body.appendChild(s)});schedule()}};
  window.addEventListener('pagehide',()=>{if(ready)push()});
  window.FFO_CONNECTION.boot();
 })();
