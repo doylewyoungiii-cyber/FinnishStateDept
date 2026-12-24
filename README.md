@@ -1,24 +1,21 @@
-# British Secret Intelligence Service — Campaign Simulator v3.1
+# British Secret Intelligence Service — Director-General Campaign v4.0
 
-A fictional, turn-based SIS / MI6 leadership and analytical reasoning game. You play the Director-General of SIS. The experience takes inspiration from the institutional tension, political dialogue and international crises of *The West Wing* and *Madam Secretary*, without reproducing their characters or stories.
+A fictional, turn-based intelligence leadership and analytical reasoning game. This is not an operational tradecraft simulator and does not provide real-world instructions for covert activity.
 
-## Core experience
-- Eight active fictional intelligence operations at campaign start.
-- A single campaign clock: advance one day once, and all open operations, staff assignments, deadlines and reports advance together.
-- Resolve an operation and it is permanently archived; a new operation enters the active portfolio.
-- Persistent operation histories, incoming cables, staff assessments, decisions and campaign scorecard.
-- British SIS personnel and stations, with varied strengths, institutional incentives and blind spots.
-- Analytical play: distinguish evidence from inference, test competing hypotheses, identify confidence and gaps, and explain the reasoning behind decisions.
-- Light gamification through objectives, progress, achievements and an enduring Director-General record.
+## Core play
+- One shared campaign day advances all active operations and the staff/world simulation.
+- Eight initial fictional operations run concurrently. Resolving an operation archives its record and introduces a replacement.
+- Each operation has a case dossier, evidence ledger, competing explanations, and a Director-General analytical judgement form.
+- Judgements require a leading assessment, confidence level, disconfirming evidence and written reasoning.
+- Campaign history is stored in browser local storage.
 
-## Keep only the useful systems
-The game is designed around the Situation Room, Operations, Intelligence Cables, Staff & Directorates, Daily Turn, Campaign Record and Country Reference. The country reference is contextual background, not a source of live intelligence. The external news feed and external chat integration are disabled in this standalone release so the core game does not depend on unreliable third-party endpoints.
+## Install
+Publish the **contents** of this folder at the root of your GitHub Pages repository. Keep `assets/` and all JavaScript files alongside `index.html`.
 
-## Important boundaries
-This is a fictional simulation. It does not conduct real intelligence activity, contact real services, handle real sources or transmit operational instructions. All people, incidents and operation details are fictional. It does not provide real-world espionage tradecraft. SIS / MI6 is the UK’s foreign intelligence service; MI5 is a separate domestic security service.
+## Persistence and services
+Campaign state is browser-local. No cloud sync or chat endpoint is configured. Official country-reference links are external; core game navigation and operation play do not depend on third-party services.
 
-## Data and installation
-Campaign state is stored locally in the browser under SIS-specific storage keys. This release does not sync across devices and does not modify any Cloudflare Worker. Upload the contents of this folder to the root of the GitHub Pages repository, preserving the file structure.
+## Testing
+Run `node --check app.js`, `node --check systems.js`, `node --check situation-engine.js`, and `node test-sis-campaign.cjs`.
 
-## Verification
-JavaScript syntax checks and ZIP integrity checks were run. This package has not been deployed or fully tested in a live browser.
+All people, cables, operations, reports and outcomes in the campaign are fictional.

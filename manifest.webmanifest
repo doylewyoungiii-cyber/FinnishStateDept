@@ -1,1 +1,9 @@
-{"name":"British Secret Intelligence Service Intelligence Simulation","short_name":"SIS","start_url":"./","display":"standalone","background_color":"#071b2b","theme_color":"#071b2b","icons":[{"src":"assets/sis-crest.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+  "name": "British SIS Director-General Campaign",
+  "short_name": "SIS Campaign",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071b2b",
+  "theme_color": "#071b2b",
+  "icons": []
+}
