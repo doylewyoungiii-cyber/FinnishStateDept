@@ -71,10 +71,10 @@
   }
   function renderMeetings(){
     const list=data.meetings.slice().sort((a,b)=>a.day-b.day);
-    $('#meeting-list').innerHTML=list.map(m=>`<div class="cable"><b>${esc(m.title)}</b><p>${esc(m.participants)} · ${esc(m.format)} · Day ${m.day}</p><small>${esc(m.owner)} · ${esc(m.status||'Scheduled')}</small><p>${esc(m.purpose)}</p><button class="link" data-meeting-done="${m.id}">Mark completed →</button></div>`).join('')||'<p class="empty-state">No meetings scheduled.</p>';
+    $('#meeting-list').innerHTML=list.map(m=>`<div class="cable"><b>${esc(m.title)}</b><p>${esc(m.participants)} · ${esc(m.format)} · Day ${m.day}</p><small>${esc(m.owner)} · ${esc(m.status||'Scheduled')}</small><p>${esc(m.purpose)}</p><small>Completion is recorded from the live meeting room.</small></div>`).join('')||'<p class="empty-state">No meetings scheduled.</p>';
   }
   function renderAdmin(){
-    $('#admin-workload').innerHTML=data.tasks.map(t=>`<div class="cable"><b>${esc(t.title)}</b><p>${esc(t.owner)} · Due day ${t.due} · ${esc(t.priority)}</p><small>${esc(t.disposition)} · ${esc(t.status)}</small><p>${esc(t.notes)}</p><button class="link" data-task-complete="${t.id}">Mark complete →</button></div>`).join('')||'<p class="empty-state">No delegated assignments.</p>';
+    $('#admin-workload').innerHTML=data.tasks.map(t=>`<div class="cable"><b>${esc(t.title)}</b><p>${esc(t.owner)} · Due day ${t.due} · ${esc(t.priority)}</p><small>${esc(t.disposition)} · ${esc(t.status)}</small><p>${esc(t.notes)}</p><small>Completion is evaluated from staff delivery and recorded evidence.</small></div>`).join('')||'<p class="empty-state">No delegated assignments.</p>';
     $('#admin-history').innerHTML=data.history.map(h=>`<div class="decision-entry"><b>${esc(h.title)}</b><p>${esc(h.body)}</p><small>Day ${h.day}</small></div>`).join('')||'<p class="empty-state">No administrative history yet.</p>';
   }
   function renderSimulation(){
@@ -92,8 +92,8 @@
     // Delegated routine work can progress without ministerial micromanagement.
     data.tasks.forEach(t=>{
       if(t.status!=='Open')return;
-      if(t.disposition==='Delegated' && data.day>t.createdDay && t.priority==='Routine' && !t.progressed){
-        t.progressed=true; log('STAFF ACTIVITY',`${t.owner} reports progress`,`${t.title}: initial work has begun. A completed deliverable still requires a staff update.`);
+      if(t.disposition==='Delegated' && data.day>=t.createdDay+2 && t.priority==='Routine' && !t.progressed){
+        t.progressed=true; t.status='Complete'; t.completedDay=data.day; t.evidence=`${t.owner} submitted a routine completion report on Day ${data.day}.`; log('STAFF DELIVERY',`${t.owner} completed ${t.title}`,t.evidence); window.FFO_LEDGER?.emit('task_delivered',{taskId:t.id,summary:t.evidence});
       }
       if(data.day>t.due && t.status==='Open') log('DEADLINE',`Overdue: ${t.title}`,`${t.owner} has not marked this assignment complete. The item remains on the ministerial register.`);
     });
@@ -125,15 +125,13 @@
     const c=e.target.closest('[data-country]'); if(c){openCountry(c.dataset.country);return;}
     const cb=e.target.closest('[data-country-cable]'); if(cb){const country=countries.find(x=>x.id===cb.dataset.countryCable);const draft={id:'C-'+Date.now(),day:data.day,country:country.name,from:'Ministerial country desk',classification:'INTERNAL',subject:`${country.name}: request for reporting`,body:`Please prepare a current diplomatic assessment of ${country.name}, covering political developments, bilateral relations, economic issues and relevant security considerations. Distinguish confirmed facts from assessment.`,reviewed:false};data.cables.unshift(draft);try{cables.unshift({id:draft.id,from:draft.from,subject:draft.subject,date:`Day ${data.day}`,priority:'High',body:draft.body,scenario:'',recommendation:'Awaiting ministerial direction.'});}catch{}persist();renderAllSystems();alert('Draft tasking cable added to the simulation cable register.');return;}
     const mt=e.target.closest('[data-country-meeting]'); if(mt){const country=countries.find(x=>x.id===mt.dataset.countryMeeting);$('#meeting-title').value=`Bilateral consultation: ${country.name}`;$('#meeting-participants').value=`${country.name} Ministry of Foreign Affairs`;$('#meeting-purpose').value=`Discuss Finland–${country.name} relations, current priorities and possible areas for practical cooperation.`;document.querySelector('[data-view="meetings"]').click();return;}
-    const done=e.target.closest('[data-meeting-done]'); if(done){const m=data.meetings.find(x=>x.id===done.dataset.meetingDone);if(m){m.status='Completed';log('MEETING',`Meeting completed: ${m.title}`,`Recorded as completed. Add a cable or ministerial decision to capture the outcome.`);persist();renderAllSystems();}return;}
-    const task=e.target.closest('[data-task-complete]');if(task){const t=data.tasks.find(x=>x.id===task.dataset.taskComplete);if(t){t.status='Complete';data.history.unshift({day:data.day,title:`Completed: ${t.title}`,body:`${t.owner} assignment marked complete.`});persist();renderAllSystems();}return;}
   });
   $('#country-search')?.addEventListener('input',renderCountries); $('#country-region')?.addEventListener('change',renderCountries);
   $('#advance-day')?.addEventListener('click',()=>{if(confirm(`Advance the simulation from Day ${data.day} to Day ${data.day+1}? This cannot be undone.`))advanceDay();});
   $('#meeting-form')?.addEventListener('submit',e=>{e.preventDefault();data.meetings.push({id:'M-'+Date.now(),title:$('#meeting-title').value.trim(),participants:$('#meeting-participants').value.trim(),day:Number($('#meeting-day').value),format:$('#meeting-format').value,owner:$('#meeting-owner').value,purpose:$('#meeting-purpose').value.trim(),status:'Scheduled'});log('MEETING SCHEDULED',$('#meeting-title').value.trim(),`Scheduled for Day ${$('#meeting-day').value}.`);persist();e.target.reset();renderAllSystems();});
   $('#admin-form')?.addEventListener('submit',e=>{e.preventDefault();const t={id:'T-'+Date.now(),title:$('#admin-title').value.trim(),owner:$('#admin-owner').value,due:Number($('#admin-due').value),priority:$('#admin-priority').value,disposition:$('#admin-disposition').value,notes:$('#admin-notes').value.trim(),status:'Open',createdDay:data.day};data.tasks.unshift(t);data.history.unshift({day:data.day,title:`Task assigned: ${t.title}`,body:`Assigned to ${t.owner}. ${t.disposition}.`});log('TASKING',t.title,`Assigned to ${t.owner}; due Day ${t.due}.`);persist();e.target.reset();renderAllSystems();});
   // Hook legacy cable/agreement records into the shared systems state without replacing their existing UI.
-  window.FFO_SYSTEMS = {getState:()=>data, countries, advanceDay, addCable:c=>{data.cables.unshift({...c,id:c.id||'C-'+Date.now(),day:data.day,reviewed:false});persist();renderAllSystems();}, addAgreement:a=>{data.agreements.unshift(a);persist();renderAllSystems();}};
+  window.FFO_SYSTEMS = {getState:()=>data, persist, countries, advanceDay, addCable:c=>{data.cables.unshift({...c,id:c.id||'C-'+Date.now(),day:data.day,reviewed:false});persist();renderAllSystems();}, addAgreement:a=>{data.agreements.unshift(a);persist();renderAllSystems();}};
   // Keep country and daily simulation panels current when opened.
   document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(['countries','simulation','meetings','administration'].includes(b.dataset.view))renderAllSystems();}));
   renderAllSystems(); loadRemote();

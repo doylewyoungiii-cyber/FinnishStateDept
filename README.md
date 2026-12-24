@@ -1,33 +1,22 @@
-# Finnish Foreign Office v2.0 — Dashboard
+# Finnish Foreign Office v2.2 — Connected Simulation Engine
 
-Fictional diplomatic strategy and role-play simulation. This package is a dashboard deployment for the existing FinnishStateDept GitHub Pages project. It does not modify SISU.
+This release replaces the v2.0/v2.1-labelled dashboard with a visible v2.2 build and adds a central event ledger with automatic evaluation.
 
-## v2.0 additions
-- Centralized `FFO_CHAT_CONFIG` pointing only to the dedicated Finnish Foreign Office Worker. A runtime hostname guard blocks the SISU Worker.
-- Campaign scorecard for strategy, credibility, execution and relationships.
-- Ministerial deliverables register with owners, deadlines and submit/accept/revision statuses.
-- Turn-based diplomatic missives with a correspondence thread and simulated foreign response on the next player-advanced day.
-- Live meeting room chat attached to scheduled meetings.
-- Existing v1.6 country explorer, cables, scenario portfolio, administration and simulation modules retained.
+## Automatic evaluation
+- Meeting completion is recorded by concluding the live meeting room; the meeting transcript becomes the evidence record.
+- Diplomatic replies are recorded when sent.
+- Routine delegated staff tasks auto-complete after their simulated delivery interval and produce a completion report.
+- Missed task deadlines are evaluated on day advancement and affect the score.
+- Score dimensions are updated by game events; users do not manually check off work.
 
-## Deploy dashboard
-1. Extract this ZIP. Upload the *contents* of `Finnish-Foreign-Office-2.0/` to the root of the `FinnishStateDept` GitHub repository, replacing the prior dashboard files.
-2. Commit and allow GitHub Pages to publish.
-3. Confirm `chat-config.js` contains `FFO_CHAT_CONFIG` and endpoint `https://finnish-foreign-office-chat.doylewyoungiii.workers.dev/chat`. Do not replace it with SISU settings.
+## Install
+1. Replace the GitHub Pages repository contents with this folder's contents.
+2. Deploy `index.js` from `FFO-Chat-Worker-v2.2.zip` to `finnish-foreign-office-chat` only.
+3. Keep Workers AI binding `AI` and KV binding `STATE`.
+4. Verify `/health` and `/memory` after deployment.
 
-## Worker deployment
-Use the separately supplied `FFO-Chat-Worker-v2.0.zip`. Deploy its `index.js` to the existing `finnish-foreign-office-chat` Worker only. Do not deploy it to `sisu-team-chat`.
+## Persistence and limits
+The event ledger currently persists in browser local storage. Ministerial memory and system state can sync through the Worker KV endpoints when `STATE` is bound. Browser-local data is not automatically merged across devices. This release does not claim remote deployment or cross-device sync until verified in the live environment. Routine staff task completion is simulated, not an external real-world action.
 
-## Persistence and limitations
-The legacy v1.6 systems retain their existing localStorage and optional KV state sync. New campaign additions are stored in browser localStorage, not yet synchronized to KV. Use the same browser/profile to retain this campaign record. Live counterpart replies are AI-generated fictional role-play. The first meeting implementation uses the Swedish counterpart persona; additional counterpart mapping is a planned extension. Diplomatic missive responses are turn-based simulated placeholders, not fully autonomous country-specific negotiation logic. Scenario branching is still inherited from the v1.6 scenario engine and has not yet been replaced with a full branching campaign graph.
-
-## Smoke-test checklist
-- Load dashboard and inspect browser console for JavaScript errors.
-- Open Diplomatic communications and send a message; verify request goes to `finnish-foreign-office-chat.../chat`, never SISU.
-- Open Campaign & scorecard; create a deliverable, submit it, then accept it; confirm execution score changes.
-- Draft a missive, open it, send a reply, advance one simulation day, and confirm a foreign response appears.
-- Schedule a meeting, open Meetings & missions, enter its live room and send an intervention.
-- Refresh and confirm scorecard, deliverables, missives and meeting transcript remain in the same browser.
-- Test mobile width and navigation.
-
-Dashboard JavaScript passed Node syntax checks. It has not been deployed to GitHub Pages or Cloudflare from this environment.
+## Chat safety
+The dashboard uses only `https://finnish-foreign-office-chat.doylewyoungiii.workers.dev/chat`. The SISU hostname is explicitly forbidden. Do not deploy this Worker to SISU.
