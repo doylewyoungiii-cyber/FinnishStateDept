@@ -35,7 +35,7 @@
       data.agreements = [...state.agreements, ...data.agreements.filter(x=>!state.agreements.some(y=>y.id===x.id))];
     }
     if (typeof cables !== 'undefined' && Array.isArray(cables)) {
-      data.cables = [...cables.map(c=>({id:c.id,day:1,country:c.country||'Simulation desk',from:c.from||'Embassy / Ministry',classification:c.classification||'INTERNAL',subject:c.subject,body:c.body,reviewed:!!(typeof state!=='undefined'&&state.reviewed?.includes(c.id))})), ...data.cables.filter(x=>!cables.some(y=>y.id===x.id))];
+      data.cables = [...cables.map(c=>({id:c.id,day:1,country:c.country||'Simulation desk',from:c.from||'Embassy / Ministry',classification:c.classification||'INTERNAL',priority:c.priority||'Normal',subject:c.subject,body:c.body,reviewed:!!(typeof state!=='undefined'&&state.reviewed?.includes(c.id))})), ...data.cables.filter(x=>!cables.some(y=>y.id===x.id))];
     }
   } catch (err) { /* keep the new systems usable if the legacy records are unavailable */ }
   const today = () => `Day ${String(data.day).padStart(3,'0')} · ${data.date}`;
@@ -77,7 +77,7 @@
     $('#sim-negotiations').textContent=data.agreements.filter(a=>['Exploratory','Negotiating'].includes(a.status)).length;
   }
   function advanceDay(){
-    data.day++; dateAdvance(); log('DAILY TURN','Day advanced',`The ministry enters ${today()}. Foreign counterparts, missions and domestic offices continue their work.`);
+    data.day++; dateAdvance(); window.FFO_CASES?.tick?.(); log('DAILY TURN','Day advanced',`The ministry enters ${today()}. Foreign counterparts, missions and domestic offices continue their work.`);
     // Delegated routine work can progress without ministerial micromanagement.
     data.tasks.forEach(t=>{
       if(t.status!=='Open')return;
@@ -99,6 +99,7 @@
     const ev=eventPool[(data.day-2)%eventPool.length]; log(ev[0],ev[1],ev[2]);
     // Seed an incoming cable from each new event so the systems connect.
     const incoming={id:'SIM-'+String(data.day).padStart(3,'0'),day:data.day,country:'Simulation desk',from:'Foreign Office Situation Room',classification:'INTERNAL',subject:ev[1],body:ev[2],reviewed:false};data.cables.unshift(incoming);try{cables.unshift({id:incoming.id,from:incoming.from,subject:incoming.subject,date:`Day ${data.day}`,priority:'Medium',body:incoming.body,scenario:'',recommendation:'Review and assign the appropriate directorate.'});}catch{}
+    window.FFO_CASES?.refresh?.();
     persist(); renderAllSystems();
   }
   function renderAllSystems(){
